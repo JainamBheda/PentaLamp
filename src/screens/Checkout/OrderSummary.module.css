@@ -1,0 +1,139 @@
+.details ul {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.details li {
+  display: grid;
+  align-items: start;
+  gap: 12px;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  line-height: 1.35;
+}
+
+.details img {
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.details li p span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.details li > span {
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.demo {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.demo svg {
+  flex: none;
+}
+
+@media (max-width: 899px) {
+  /* Lifts toasts clear of the docked bar. */
+  :global(html):has(.summary) {
+    --bottom-bar: 94px;
+  }
+
+  .summary {
+    position: fixed;
+    z-index: 12;
+    right: 0;
+    bottom: var(--footer-height);
+    left: 0;
+    border-top: 1.5px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .summary:not([data-open]) .details,
+  .summary:not([data-open]) .demo {
+    display: none;
+  }
+
+  .details {
+    max-height: 56dvh;
+    padding: 20px var(--gutter) 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .demo {
+    padding: 0 var(--gutter) 12px;
+  }
+
+  .pay {
+    display: grid;
+    align-items: center;
+    gap: 4px 16px;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 10px var(--gutter);
+  }
+
+  .toggle {
+    min-height: 48px;
+    padding: 0;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .toggle strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .toggle span {
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hint {
+    grid-column: 1 / -1;
+  }
+
+  .hint:empty {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .summary {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    display: grid;
+    align-self: start;
+    gap: 20px;
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .pay {
+    display: grid;
+    gap: 8px;
+  }
+
+  .pay :global(.button) {
+    min-height: 56px;
+    font-size: 1.125rem;
+  }
+}

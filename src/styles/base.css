@@ -150,8 +150,11 @@ a {
   transition: background 0.2s;
 }
 
-.button:hover:not(:disabled) {
-  background: var(--haldi);
+/* Only for real pointers. On touch screens hover sticks after a tap. */
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: var(--haldi);
+  }
 }
 
 .button:active:not(:disabled) {
@@ -168,14 +171,20 @@ a {
   box-shadow: inset 0 0 0 1.5px currentColor;
 }
 
-.button--outline:hover:not(:disabled) {
-  background: var(--ink);
+.on-ink .button--outline {
   color: var(--paper);
 }
 
-.on-ink .button--outline:hover:not(:disabled) {
-  background: var(--paper);
-  color: var(--ink);
+@media (hover: hover) {
+  .button--outline:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .on-ink .button--outline:hover:not(:disabled) {
+    background: var(--paper);
+    color: var(--ink);
+  }
 }
 
 .text-button {

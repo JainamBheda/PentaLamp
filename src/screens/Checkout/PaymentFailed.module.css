@@ -1,0 +1,19 @@
+.banner {
+  padding: 18px 20px 20px;
+  border: 1.5px solid var(--sindoor);
+  border-left-width: 8px;
+}
+
+.banner h2 {
+  color: var(--sindoor);
+}
+
+.banner p {
+  margin: 6px 0 16px;
+}
+
+.banner div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

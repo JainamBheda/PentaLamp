@@ -1,0 +1,110 @@
+.methods > legend {
+  margin-bottom: 14px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.method {
+  border: 1.5px solid var(--line);
+  border-bottom-width: 0;
+}
+
+.method:last-child {
+  border-bottom-width: 1.5px;
+}
+
+.method > label {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.method > label:hover {
+  background: var(--cloth);
+}
+
+.method > label:has(:focus-visible) {
+  outline: 3px solid var(--flame);
+  outline-offset: -3px;
+}
+
+.method > label:has(:disabled) {
+  background: none;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.method > label input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: inherit;
+  outline: none;
+}
+
+.method > label strong {
+  display: block;
+  font-size: 1.0625rem;
+}
+
+.method > label span span {
+  color: var(--muted);
+}
+
+.method[data-open] {
+  box-shadow: inset 4px 0 0 var(--flame);
+}
+
+.details {
+  display: grid;
+  gap: 16px;
+  padding: 4px 16px 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.select {
+  position: relative;
+  display: block;
+  font-weight: 600;
+}
+
+.select select {
+  width: 100%;
+  height: 50px;
+  padding: 0 40px 0 14px;
+  border: 1.5px solid var(--muted);
+  border-radius: 2px;
+  margin-top: 4px;
+  appearance: none;
+  background: var(--paper);
+  font-weight: 400;
+}
+
+.select svg {
+  position: absolute;
+  right: 12px;
+  bottom: 16px;
+  pointer-events: none;
+}
+
+@media (min-width: 600px) {
+  .details {
+    padding-left: 52px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+}

@@ -1,0 +1,20 @@
+.days,
+.windows {
+  display: grid;
+  gap: 8px;
+}
+
+.days {
+  grid-template-columns: 1fr 1fr;
+  margin: 14px 0 8px;
+}
+
+@media (min-width: 600px) {
+  .days {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .windows {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

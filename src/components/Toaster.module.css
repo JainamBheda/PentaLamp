@@ -23,6 +23,10 @@
   animation: rise 0.35s var(--ease);
 }
 
+.toast:not(:has(button)) {
+  padding-right: 18px;
+}
+
 .toast p {
   padding: 8px 0;
   line-height: 1.35;

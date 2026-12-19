@@ -1,0 +1,40 @@
+.overlay {
+  position: fixed;
+  z-index: 15;
+  inset: var(--header-height) 0 var(--footer-height);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  background: var(--paper);
+  text-align: center;
+  animation: appear 0.25s;
+}
+
+.overlay h2 {
+  margin-top: 20px;
+  font: 400 clamp(1.875rem, 5vw, 2.5rem) / 1.1 var(--display);
+}
+
+.overlay p:last-child {
+  color: var(--muted);
+}
+
+/* The fourth lamp flickers while the fifth waits for the bank. */
+.lamp :global(img):nth-child(5) {
+  animation: flicker 1.2s infinite var(--ease);
+}
+
+@keyframes flicker {
+  50% {
+    filter: none;
+    opacity: 0.85;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

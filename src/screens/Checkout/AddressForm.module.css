@@ -1,0 +1,59 @@
+.form {
+  display: grid;
+  gap: 14px 18px;
+}
+
+.select label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.select div {
+  position: relative;
+}
+
+.select select {
+  width: 100%;
+  height: 50px;
+  padding: 0 40px 0 14px;
+  border: 1.5px solid var(--muted);
+  border-radius: 2px;
+  appearance: none;
+  background: var(--paper);
+}
+
+.select select[aria-invalid='true'] {
+  border-color: var(--sindoor);
+}
+
+.select svg {
+  position: absolute;
+  top: 16px;
+  right: 12px;
+  pointer-events: none;
+}
+
+.select p {
+  margin-top: 4px;
+  color: var(--sindoor);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+@media (min-width: 600px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}

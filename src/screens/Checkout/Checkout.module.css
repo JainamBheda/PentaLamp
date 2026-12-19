@@ -1,0 +1,29 @@
+/* The calm screen: white, black rules, no fabric. Colour is kept for the Pay button. */
+.page {
+  max-width: 1200px;
+  padding: 28px var(--gutter) 130px;
+  margin: 0 auto;
+}
+
+.columns {
+  display: grid;
+  gap: 32px;
+}
+
+.sections {
+  display: grid;
+  align-content: start;
+  gap: 36px;
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding-top: 44px;
+    padding-bottom: 72px;
+  }
+
+  .columns {
+    gap: 64px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr);
+  }
+}
