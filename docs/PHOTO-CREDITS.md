@@ -1,6 +1,6 @@
 # Photo credits
 
-Every photo is free to use under the [Pexels](https://www.pexels.com/license/) or [Unsplash](https://unsplash.com/license) licence. They were cropped to 3:4 and resized. Thank you to the photographers and the people in them.
+Every product photo is free to use under the [Pexels](https://www.pexels.com/license/) or [Unsplash](https://unsplash.com/license) licence. They were cropped to 3:4 and resized. Thank you to the photographers and the people in them.
 
 | Saree | Source |
 | --- | --- |
@@ -36,3 +36,18 @@ Every photo is free to use under the [Pexels](https://www.pexels.com/license/) o
 | Pista Satin | [Pexels 15226348](https://www.pexels.com/photo/15226348/) |
 | Raat Rani Georgette | [Pexels 33225558](https://www.pexels.com/photo/33225558/) |
 | Baagh Georgette | [Unsplash 1792862288409-6a3dd857bc19](https://images.unsplash.com/photo-1792862288409-6a3dd857bc19) |
+
+## The sarees on the rail
+
+These are made from photographs of real cloth. [`scripts/hang_sarees.py`](../scripts/hang_sarees.py) cuts flat pieces out of each photo, lays them out as a saree and folds it. Most are put together from more than one cloth, and some colours were strengthened. The museum pieces are from the Cleveland Museum of Art, which has placed them in the public domain (CC0).
+
+| Saree | Cloth |
+| --- | --- |
+| Kanjivaram | Green and gold silk: [Unsplash 1698657169427-a24d79024f14](https://images.unsplash.com/photo-1698657169427-a24d79024f14), by Squade Arrow. Red and gold border and pallu: [Unsplash 1588140686379-1b76a52103dc](https://unsplash.com/photos/nSBC88WAklo), by Souravi Sinha |
+| Bandhani | A tie-dyed satin sari from Gujarat, 19th century: [Cleveland 1916.1206](https://clevelandart.org/art/1916.1206) |
+| Kasavu | Undyed cotton muslin: [Cleveland 1925.673.a](https://clevelandart.org/art/1925.673.a). Gold border, recoloured from part of an Aurangabad sari: [Cleveland 1925.670](https://clevelandart.org/art/1925.670) |
+| Banarasi | Orange and gold brocade, thought to be from Benares, 19th century: [Cleveland 1925.708](https://clevelandart.org/art/1925.708). Maroon and silver pallu: [Unsplash 1698657169582-64ec02a333f7](https://images.unsplash.com/photo-1698657169582-64ec02a333f7), by Squade Arrow |
+| Cotton | A checked cotton saree: [Pexels 39070874](https://www.pexels.com/photo/39070874/) |
+| Paithani | Purple brocade, 19th century: [Cleveland 1962.126](https://clevelandart.org/art/1962.126). Gold pallu and tapestry border from an Aurangabad sari, 18th or 19th century: [Cleveland 1925.670](https://clevelandart.org/art/1925.670) |
+| Chiffon | Foil-printed chiffon: [Pexels 13849008](https://www.pexels.com/photo/13849008/) |
+| Block print | [Pexels 39866198](https://www.pexels.com/photo/39866198/) |

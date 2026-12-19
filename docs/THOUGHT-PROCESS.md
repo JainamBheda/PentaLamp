@@ -4,12 +4,15 @@
 
 In a saree shop you don't browse a grid. You point at a saree and someone opens it for you. The listing starts from that: eight sarees hang from a brass rail, one for each weave, with their own borders, pallu and tassels. Pointing at one makes it sway and spreads its pleats, while the others squeeze up to make room. Choosing it shows every saree in that weave, so the first thing on the page is also the main filter.
 
-The first version stacked the sarees as folded, horizontal bars. They were tidy, but they looked like progress bars and hid the best part of a saree, which is its fall. Hanging them vertically fixed both.
+It took three versions. The first stacked the sarees as folded, horizontal bars, which looked like progress bars and hid the best part of a saree, its fall. The second hung them vertically, but with drawn patterns. The third uses real cloth, including a 19th century bandhani sari from Gujarat and gold brocade from the Cleveland Museum of Art's public domain collection. A script cuts flat pieces from photographs of fabric, lays them out as body, border and pallu, then folds and lights them. Heavy silk falls in broad, shiny folds and chiffon in fine ones.
+
+Each saree is drawn twice from the same cloth, gathered and opened out. As it widens, one picture fades into the other, so the folds appear to open.
 
 The name gave the second idea. Panch deep means five lamps, the logo has five petals, and the brief has five screens. Each screen lights one more petal, so the logo doubles as a progress marker, and paying lights the last one.
 
 - **Colour.** Black and white from the request, with the logo's flame orange kept for the main action on each screen. Strong colour comes from the sarees.
-- **Texture.** Bandhani dots, temple borders, paisleys, zari lines and lotus motifs are drawn in code as SVG, so they stay sharp and cost almost nothing to load.
+- **Texture.** Real fabric where it is the subject: the rail, and the length of cloth under each weave's name. Smaller trims, such as card borders and coupon stubs, are drawn in code as SVG, so they stay sharp and cost almost nothing to load.
+- **Phones first.** A long saree squeezed onto a phone would look wrong, so phones get their own shorter drapes on two rails, about 110 KB for all eight. The opened-out pictures load only when someone reaches for a saree, and the chosen one spreads over its neighbours because there is no spare width.
 - **Type.** Rozha One for headlines, because its heavy strokes look like painted shop signs. Anek Latin for everything else, because prices need to be easy to read.
 - **Calm where it matters.** Checkout drops the fabric. It is white, plain and quiet, with one bright button.
 
@@ -34,6 +37,7 @@ The name gave the second idea. Panch deep means five lamps, the logo has five pe
 - **The catalogue is a file.** It is fetched like an API, with a short wait so the loading state can be seen. All 32 sarees load at once, which would need paging in a larger shop.
 - **Filtering happens in the browser.** It is instant at this size, and the filters live in the link so they can be shared.
 - **Saved addresses live in the browser.** Without accounts, there is nowhere else for them.
+- **The sarees on the rail are composites.** Where I couldn't find a free photo of a whole saree in a weave, I combined the closest real cloths. The Kasavu border, for example, is gold from an Aurangabad sari. The [credits](PHOTO-CREDITS.md) list every piece.
 - **Photos are stock.** They are free images of real sarees. The weave names are a best reading of each photo, and the names, prices and labels are invented. Panchdeep would replace all of them with its own.
 - **Some second photos are close-ups** cropped from the same picture, because a matching second angle wasn't always available.
 

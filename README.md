@@ -72,4 +72,4 @@ public/api/    The catalogue, fetched like a real API
 
 The bag saves only a product ID, a blouse size and a quantity. Prices and totals are worked out from those each time by [`useBagSummary`](src/store/useBagSummary.ts), so no two screens can disagree.
 
-Photos are from Unsplash and Pexels, listed in [photo credits](docs/PHOTO-CREDITS.md).
+Photos are from Unsplash and Pexels. The cloth on the rail is too, along with public domain textiles from the Cleveland Museum of Art, folded by [`scripts/hang_sarees.py`](scripts/hang_sarees.py). Everything is listed in [photo credits](docs/PHOTO-CREDITS.md).
