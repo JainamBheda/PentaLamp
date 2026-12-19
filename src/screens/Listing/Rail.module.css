@@ -1,0 +1,269 @@
+/*
+ * Two short rails of four on a phone, one long rail from a tablet up.
+ * Four items fit a row because a fifth would not: 5 x 20% plus the gaps is over 100%.
+ * The space left in the row is what lets a saree spread open.
+ */
+.rail {
+  --length: 150px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 18px 8px;
+  isolation: isolate;
+}
+
+.rail li {
+  position: relative;
+  min-width: 0;
+  flex: 1 1 20%;
+  transition: flex-grow 0.6s var(--ease);
+}
+
+/* Every saree draws the whole brass rail behind it, so each row gets one, edge to edge. */
+.rail li::before {
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  right: -100vw;
+  left: -100vw;
+  height: 10px;
+  background: linear-gradient(#6b3f05, #ffe08a 30%, #d99a1c 55%, #5c3504);
+  content: '';
+}
+
+/* Different lengths, the way a shop hangs them. */
+.rail li:nth-child(1) { --fall: 1; }
+.rail li:nth-child(2) { --fall: 0.84; }
+.rail li:nth-child(3) { --fall: 0.94; }
+.rail li:nth-child(4) { --fall: 0.78; }
+.rail li:nth-child(5) { --fall: 0.9; }
+.rail li:nth-child(6) { --fall: 1; }
+.rail li:nth-child(7) { --fall: 0.82; }
+.rail li:nth-child(8) { --fall: 0.95; }
+
+.saree {
+  display: grid;
+  width: 100%;
+  /* A long name may overhang its saree, but never widens it. */
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 0;
+  animation: unroll 1.1s var(--ease) backwards;
+}
+
+.drape {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-bottom: 16px;
+  transform-origin: 50% 0;
+}
+
+/* The cloth. Its hem is wavy because the pleats are. */
+.cloth {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: calc(var(--length) * var(--fall));
+  border-radius: 5px 5px 0 0;
+  background-position: 50% 0;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 9.5px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0h100v4q-5 6-10 6t-10-6q-5 6-10 6t-10-6q-5 6-10 6t-10-6q-5 6-10 6t-10-6q-5 6-10 6t-10-6z'/%3E%3C/svg%3E") 0 100% / 100% 10px no-repeat;
+  transition: height 0.6s var(--ease);
+}
+
+/* Borders down both sides, with a thin line of thread. */
+.cloth::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: solid var(--edge);
+  border-width: 0 6px;
+  box-shadow:
+    inset 2px 0 var(--thread),
+    inset -2px 0 var(--thread);
+  content: '';
+}
+
+/* Light and shadow: first the bend over the rail, then five pleats. Percentages, so they open with the cloth. */
+.cloth::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(rgb(0 0 0 / 35%), rgb(255 255 255 / 45%) 5px, transparent 11px, rgb(0 0 0 / 55%) 15px, transparent 40px),
+    repeating-linear-gradient(
+      90deg,
+      rgb(0 0 0 / 50%) 0,
+      rgb(0 0 0 / 8%) 5%,
+      rgb(255 255 255 / 26%) 9%,
+      transparent 14%,
+      rgb(0 0 0 / 50%) 20%
+    );
+  content: '';
+}
+
+.pallu {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 74px;
+  border-top: 4px solid var(--thread);
+  border-bottom: 14px solid var(--thread);
+  background-position: 50% 0;
+  /* Fits whole motifs between the two bands, so none is cut off. */
+  background-repeat: repeat round;
+  box-shadow: 0 -4px var(--edge), 0 -6px var(--thread);
+}
+
+/* Knotted onto the hem, so they start behind it. */
+.tassels {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  left: 2px;
+  height: 30px;
+  background-repeat: round no-repeat;
+}
+
+/* A paper tag on a thread. */
+.tag {
+  position: relative;
+  display: grid;
+  padding: 5px 5px 3px;
+  margin-top: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  transform-origin: 50% -8px;
+  transition: background 0.2s;
+}
+
+.tag::before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 12px;
+  border-left: 1.5px solid var(--thread);
+  content: '';
+}
+
+.count {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Chosen: pulled down and spread open. */
+.rail li:has([aria-pressed='true']) {
+  flex-grow: 2.6;
+}
+
+.saree[aria-pressed='true'] .cloth {
+  height: calc(var(--length) * var(--fall) + 14px);
+}
+
+.saree[aria-pressed='true'] .tag {
+  background: var(--haldi);
+}
+
+.saree[aria-pressed='true'] .count {
+  color: inherit;
+}
+
+/* Pointing at one opens it. Its neighbours squeeze up to make room. */
+@media (hover: hover) {
+  .rail li:hover {
+    flex-grow: 2.2;
+  }
+
+  .saree:hover .tag {
+    background: var(--haldi);
+  }
+
+  .saree:hover .count {
+    color: inherit;
+  }
+
+  .saree:hover .drape {
+    animation: sway 1.8s ease-in-out;
+  }
+
+  .saree:hover .tag {
+    animation: sway 1.4s 0.15s ease-in-out;
+  }
+}
+
+@media (min-width: 700px) {
+  .rail {
+    --length: 300px;
+
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .rail li {
+    flex-basis: 0;
+  }
+
+  .rail li::before {
+    top: 4px;
+    height: 13px;
+  }
+
+  .cloth::before {
+    border-width: 0 8px;
+  }
+
+  .pallu {
+    height: 36%;
+  }
+
+  .tag {
+    padding: 6px 6px 4px;
+  }
+
+  .saree[aria-pressed='true'] .cloth {
+    height: calc(var(--length) * var(--fall) + 30px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .rail {
+    --length: clamp(340px, 100dvh - 440px, 470px);
+  }
+}
+
+@media (min-width: 1360px) {
+  .tag {
+    font-size: 0.9375rem;
+  }
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 -30px 100%);
+  }
+  to {
+    clip-path: inset(0 -30px -30px);
+  }
+}
+
+@keyframes sway {
+  20% {
+    transform: rotate(1.6deg);
+  }
+  50% {
+    transform: rotate(-1.1deg);
+  }
+  75% {
+    transform: rotate(0.5deg);
+  }
+}

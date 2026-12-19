@@ -7,7 +7,7 @@ export function NotFound() {
       <title>Page not found | PentaLamp</title>
       <EmptyState
         as="h1"
-        title="This shelf is empty"
+        title="This rail is empty"
         action={
           <Link to="/" className="button">
             See all sarees

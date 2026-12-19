@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { bagCount, expectOrderPlaced, payButton } from './helpers'
 
-test('a shopper goes from the shelf to a receipt', async ({ page }) => {
+test('a shopper goes from the rail to a receipt', async ({ page }) => {
   await page.goto('./')
   await page.getByRole('button', { name: 'Add to bag: Gulaal Banarasi' }).click()
   await expect(page.getByRole('radio', { name: '40' })).toBeDisabled()

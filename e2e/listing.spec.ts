@@ -27,7 +27,7 @@ test('filters live in the link, and an empty result offers a way out', async ({ 
   await page.goto('./?weave=paithani')
   await expect(resultCount(page, /^2 sarees$/)).toBeVisible()
   await page.getByLabel('Search sarees').fill('zzz')
-  await expect(page.getByRole('heading', { name: 'Nothing folded like that' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'No saree like that' })).toBeVisible()
   await page.getByRole('button', { name: 'Clear filters' }).last().click()
   await expect(resultCount(page, '32 sarees')).toBeVisible()
 })
@@ -53,7 +53,7 @@ test('shows skeletons first, and recovers when the catalogue fails', async ({ pa
   await page.goto('./')
   await expect(page.getByText('Loading sarees')).toBeAttached()
   dropConnection()
-  await expect(page.getByRole('heading', { name: 'The shelf didn’t load' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'The sarees didn’t load' })).toBeVisible()
   isOnline = true
   await page.getByRole('button', { name: 'Try again' }).click()
   await expect(resultCount(page, '32 sarees')).toBeVisible()

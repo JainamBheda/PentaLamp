@@ -7,7 +7,7 @@ const SEEDS: CouponSeed[] = [
   {
     code: 'PANCH15',
     title: '15% off, up to ₹300',
-    description: 'For everyday sarees. Works on the whole shelf.',
+    description: 'For everyday sarees. Works on every weave.',
     discount: { kind: 'percent', percent: 15, cap: 300 },
     minimumOrder: 999,
     expiresInDays: 21,
@@ -25,7 +25,7 @@ const SEEDS: CouponSeed[] = [
   {
     code: 'BANDHEJ10',
     title: '10% off Bandhani, up to ₹500',
-    description: 'Only for the Bandhani and Leheriya shelf.',
+    description: 'Only for Bandhani and Leheriya sarees.',
     discount: { kind: 'percent', percent: 10, cap: 500 },
     minimumOrder: 2000,
     weaves: ['bandhani'],

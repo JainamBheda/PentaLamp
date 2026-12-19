@@ -3,19 +3,19 @@ import type { WeaveId } from '../domain/types'
 
 /**
  * Each weave is drawn as a small repeating SVG tile and used as a CSS
- * background: on the shelf, on the border under each product, and on coupons.
+ * background, on the border under each product and on coupons.
  */
-interface Tile {
+export interface Tile {
   width: number
   height: number
   ground: string
   art: string
 }
 
-const GOLD = '#f3c64b'
+export const GOLD = '#f3c64b'
 
 /** A tie-dye dot: a pale ring with the ground colour showing through the knot. */
-const knots = (points: [number, number][], colour: string) =>
+export const knots = (points: [number, number][], colour: string) =>
   points.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.9" fill="none" stroke="${colour}" stroke-width="1.5"/>`).join('')
 
 /** Points evenly spaced along a diamond outline. */
@@ -27,10 +27,10 @@ function diamond(cx: number, cy: number, radius: number, step: number): [number,
   return points
 }
 
-const buta = (x: number, y: number, colour: string) =>
+export const buta = (x: number, y: number, colour: string) =>
   `<path d="M${x} ${y - 9}c5 3 6 10 0 14c-6-4-5-11 0-14zM${x} ${y + 5}v5M${x - 5} ${y + 8}q5-4 10 0" fill="${colour}" stroke="${colour}" stroke-width="1"/>`
 
-const TILES: Record<WeaveId, Tile> = {
+export const TILES: Record<WeaveId, Tile> = {
   bandhani: {
     width: 56,
     height: 56,
@@ -84,14 +84,14 @@ const TILES: Record<WeaveId, Tile> = {
   },
 }
 
-/** Inline style that paints an element with a weave. `height` scales the tile. */
-export function texture(weave: WeaveId, height?: number): CSSProperties {
-  const { width, height: tileHeight, ground, art } = TILES[weave]
+/** Inline style that paints an element with a tile. `height` scales it. */
+export function paint({ width, height: tileHeight, ground, art }: Tile, height = tileHeight): CSSProperties {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${tileHeight}" viewBox="0 0 ${width} ${tileHeight}">${art}</svg>`
-  const scale = (height ?? tileHeight) / tileHeight
   return {
     backgroundColor: ground,
     backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`,
-    backgroundSize: `${width * scale}px ${tileHeight * scale}px`,
+    backgroundSize: `${(width * height) / tileHeight}px ${height}px`,
   }
 }
+
+export const texture = (weave: WeaveId, height?: number) => paint(TILES[weave], height)

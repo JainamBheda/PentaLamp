@@ -7,7 +7,7 @@ export interface Weave {
   note: string
 }
 
-/** In the order they are stacked on the shelf. */
+/** In the order they hang on the rail. */
 export const WEAVES: Weave[] = [
   { id: 'kanjivaram', label: 'Kanjivaram', note: 'Heavy silk from Kanchipuram. The border is woven apart and locked into the body by hand.' },
   { id: 'bandhani', label: 'Bandhani', note: 'The cloth is pinched, tied with thread, then dyed. Every dot you see was one knot.' },

@@ -8,7 +8,7 @@ import { useBag } from '../../store/useBag'
 import { useCatalogue } from '../../store/useCatalogue'
 import { AddToBagSheet } from './AddToBagSheet'
 import { ProductCard, ProductCardSkeleton } from './ProductCard'
-import { Shelf } from './Shelf'
+import { Rail } from './Rail'
 import { Toolbar } from './Toolbar'
 import { useBrowseQuery } from './useBrowseQuery'
 import styles from './Listing.module.css'
@@ -24,7 +24,7 @@ export function Listing() {
   const weave = query.weave && weaveById(query.weave)
   const Heading = query.savedOnly ? 'h1' : 'h2'
 
-  function openFold(id: WeaveId | null) {
+  function openWeave(id: WeaveId | null) {
     update({ weave: id })
     if (id) results.current?.scrollIntoView({ behavior: 'smooth' })
   }
@@ -40,9 +40,9 @@ export function Listing() {
               <h1>
                 <span>Point at one.</span> <span>We’ll open it.</span>
               </h1>
-              <p>That’s how a saree shop works. Eight weaves are folded on our shelf. Tap a fold to see what’s inside.</p>
+              <p>Eight weaves hang on our rail. Choose one to see every saree in it.</p>
             </div>
-            <Shelf products={products} open={query.weave} onOpen={openFold} />
+            <Rail products={products} open={query.weave} onOpen={openWeave} />
           </section>
           <div className="temple-border" />
         </>
@@ -50,7 +50,7 @@ export function Listing() {
 
       <section ref={results} className={styles.results} aria-labelledby="results-heading">
         <div className={styles.heading}>
-          <Heading id="results-heading">{query.savedOnly ? 'Saved sarees' : (weave?.label ?? 'The whole shelf')}</Heading>
+          <Heading id="results-heading">{query.savedOnly ? 'Saved sarees' : (weave?.label ?? 'The whole shop')}</Heading>
           {weave && (
             <>
               {/* Keyed so a newly chosen saree unfolds again. */}
@@ -82,7 +82,7 @@ export function Listing() {
 
         {status === 'failed' && (
           <EmptyState
-            title="The shelf didn’t load"
+            title="The sarees didn’t load"
             action={
               <button type="button" className="button" onClick={() => void load()}>
                 Try again
@@ -108,7 +108,7 @@ export function Listing() {
 
         {status === 'ready' && matches.length === 0 && (!query.savedOnly || wishlist.length > 0) && (
           <EmptyState
-            title="Nothing folded like that"
+            title="No saree like that"
             action={
               <button type="button" className="button" onClick={clearFilters}>
                 Clear filters

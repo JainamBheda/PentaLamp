@@ -48,7 +48,7 @@ export function Bag() {
           title="Your bag is empty"
           action={
             <Link to="/" className="button">
-              Back to the shelf
+              Back to the shop
             </Link>
           }
         >

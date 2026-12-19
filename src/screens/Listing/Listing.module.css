@@ -2,6 +2,7 @@
   display: grid;
   gap: 24px;
   padding: 20px var(--gutter) 28px;
+  overflow-x: clip;
   background: var(--ink);
   color: var(--paper);
 }
@@ -23,7 +24,7 @@
   max-width: 42ch;
   margin-top: 14px;
   color: var(--muted-on-ink);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .results {
@@ -81,15 +82,22 @@
 }
 
 @media (min-width: 900px) {
-  .hero {
-    gap: clamp(40px, 5vw, 80px);
-    grid-template-columns: 1.05fr 1fr;
-    padding-block: 32px 48px;
-  }
-
   .pitch p {
     margin-top: 28px;
     font-size: 1.125rem;
+  }
+}
+
+/* The rail runs the full width, with the pitch on the wall beneath it. */
+@media (min-width: 1200px) {
+  .hero {
+    gap: 40px;
+    grid-template-columns: 33vw minmax(0, 1fr);
+    padding-block: 20px 36px;
+  }
+
+  .pitch h1 {
+    font-size: min(5.4vw, 6rem);
   }
 }
 
