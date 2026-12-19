@@ -15,8 +15,10 @@ const joinWeaves = (weaves: WeaveId[]) => weaves.map((weave) => WEAVE_WORDS[weav
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 
+export const hasExpired = (coupon: Coupon, now = new Date()) => new Date(coupon.expiresAt) <= now
+
 export function checkCoupon(coupon: Coupon, lines: PricedLine[], now = new Date()): CouponCheck {
-  if (new Date(coupon.expiresAt) <= now) {
+  if (hasExpired(coupon, now)) {
     return { usable: false, reason: `Expired on ${shortDate(coupon.expiresAt)}` }
   }
 

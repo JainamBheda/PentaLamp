@@ -1,0 +1,129 @@
+.item {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 96px minmax(0, 1fr);
+  padding: 20px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.item > img {
+  width: 100%;
+  height: auto;
+}
+
+.details h2 {
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.fabric {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.blouse {
+  position: relative;
+  display: flex;
+  max-width: 270px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+
+.blouse select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 36px 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 2px;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+.blouse select:hover {
+  border-color: var(--ink);
+}
+
+.blouse svg {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.stepper {
+  display: flex;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+.stepper button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--haldi);
+}
+
+.stepper button:disabled {
+  color: #b5a5a8;
+}
+
+.stepper output {
+  display: grid;
+  width: 28px;
+  font-weight: 700;
+  place-items: center;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+
+.price strong {
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.price s,
+.limit {
+  color: var(--muted);
+}
+
+.price em {
+  color: var(--sindoor);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.limit {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+}
+
+.actions {
+  display: flex;
+  gap: 22px;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 600px) {
+  .item {
+    gap: 24px;
+    grid-template-columns: 132px minmax(0, 1fr);
+  }
+}

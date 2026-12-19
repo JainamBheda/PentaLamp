@@ -1,0 +1,54 @@
+.row {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  gap: 14px;
+  padding-right: 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  text-decoration: none;
+}
+
+a.row:hover {
+  background: var(--haldi);
+}
+
+.stub {
+  width: 20px;
+  flex: none;
+  align-self: stretch;
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  padding: 10px 0;
+  line-height: 1.35;
+}
+
+.text span {
+  color: var(--muted);
+}
+
+a.row:hover .text span {
+  color: var(--ink);
+}
+
+.text a {
+  justify-self: start;
+  padding: 4px 0;
+  font-weight: 600;
+}
+
+.row[data-paused] {
+  border-style: dashed;
+}
+
+.row[data-paused] .stub {
+  filter: grayscale(1);
+}
+
+.row[data-paused] .text span {
+  color: var(--sindoor);
+  font-weight: 600;
+}

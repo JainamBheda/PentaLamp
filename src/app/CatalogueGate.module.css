@@ -1,0 +1,27 @@
+.skeleton {
+  display: grid;
+  max-width: 1200px;
+  gap: 24px;
+  padding: 44px var(--gutter);
+  margin: 0 auto;
+}
+
+.skeleton i {
+  height: 150px;
+  background: linear-gradient(100deg, #efe7e8 35%, #faf6f6 50%, #efe7e8 65%) 0 0 / 300% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton i:first-of-type {
+  width: min(320px, 70%);
+  height: 60px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}

@@ -1,0 +1,93 @@
+.page {
+  max-width: 1200px;
+  padding: 28px var(--gutter) 120px;
+  margin: 0 auto;
+}
+
+.columns {
+  display: grid;
+  gap: 32px;
+}
+
+.summary {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.saving {
+  padding: 10px 14px 8px;
+  background: var(--haldi);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* On phones the amount and button stay in reach above the footer. */
+.pay {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: var(--footer-height);
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--gutter);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.pay p {
+  line-height: 1.2;
+}
+
+.pay span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.pay strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+:global(html):has(.pay) {
+  --bottom-bar: 68px;
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding-top: 44px;
+    padding-bottom: 72px;
+  }
+
+  .columns {
+    gap: 64px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr);
+  }
+
+  .summary {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+  }
+
+  .pay {
+    position: static;
+    padding: 0;
+    border: 0;
+  }
+
+  .pay p {
+    display: none;
+  }
+
+  .pay a {
+    flex: 1;
+  }
+
+  :global(html):has(.pay) {
+    --bottom-bar: 0px;
+  }
+}
