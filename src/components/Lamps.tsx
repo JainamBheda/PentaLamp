@@ -1,12 +1,5 @@
-import core from '../assets/lamp/core.webp'
-import petal1 from '../assets/lamp/petal-1.webp'
-import petal2 from '../assets/lamp/petal-2.webp'
-import petal3 from '../assets/lamp/petal-3.webp'
-import petal4 from '../assets/lamp/petal-4.webp'
-import petal5 from '../assets/lamp/petal-5.webp'
+import { CORE, PETALS } from '../assets/lamp'
 import styles from './Lamps.module.css'
-
-const PETALS = [petal1, petal2, petal3, petal4, petal5]
 
 interface LampsProps {
   size: number
@@ -23,7 +16,7 @@ export function Lamps({ size, lit = 5, animate = false }: LampsProps) {
       {PETALS.map((petal, index) => (
         <img key={petal} src={petal} alt="" data-lit={index < lit || undefined} style={{ animationDelay: `${0.25 + index * 0.28}s` }} />
       ))}
-      <img src={core} alt="" className={styles.core} />
+      <img src={CORE} alt="" className={styles.core} />
     </span>
   )
 }
