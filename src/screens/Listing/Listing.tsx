@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import { EmptyState } from '../../components/EmptyState'
-import { texture } from '../../data/textures'
 import { weaveById } from '../../data/weaves'
 import { browse } from '../../domain/browse'
 import type { Product, WeaveId } from '../../domain/types'
@@ -54,7 +53,7 @@ export function Listing() {
           {weave && (
             <>
               {/* Keyed so a newly chosen saree unfolds again. */}
-              <div key={weave.id} className={styles.unfolded} style={texture(weave.id, 56)} />
+              <div key={weave.id} className={styles.unfolded} style={{ backgroundImage: `url(${import.meta.env.BASE_URL}drapes/${weave.id}-flat.webp)` }} />
               <p>{weave.note}</p>
             </>
           )}

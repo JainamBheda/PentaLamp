@@ -4,7 +4,7 @@
  * The space left in the row is what lets a saree spread open.
  */
 .rail {
-  --length: 150px;
+  --length: 186px;
 
   display: flex;
   flex-wrap: wrap;
@@ -32,7 +32,7 @@
   content: '';
 }
 
-/* Different lengths, the way a shop hangs them. */
+/* Different lengths, the way a shop hangs them. Keep in step with FALL in scripts/hang_sarees.py. */
 .rail li:nth-child(1) { --fall: 1; }
 .rail li:nth-child(2) { --fall: 0.84; }
 .rail li:nth-child(3) { --fall: 0.94; }
@@ -43,6 +43,7 @@
 .rail li:nth-child(8) { --fall: 0.95; }
 
 .saree {
+  position: relative;
   display: grid;
   width: 100%;
   /* A long name may overhang its saree, but never widens it. */
@@ -56,77 +57,25 @@
   position: relative;
   display: block;
   width: 100%;
-  padding-bottom: 16px;
-  transform-origin: 50% 0;
-}
-
-/* The cloth. Its hem is wavy because the pleats are. */
-.cloth {
-  position: relative;
-  display: block;
-  overflow: hidden;
   height: calc(var(--length) * var(--fall));
-  border-radius: 5px 5px 0 0;
-  background-position: 50% 0;
-  mask:
-    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 9.5px) no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0h100v4q-5 6-10 6t-10-6q-5 6-10 6t-10-6q-5 6-10 6t-10-6q-5 6-10 6t-10-6q-5 6-10 6t-10-6z'/%3E%3C/svg%3E") 0 100% / 100% 10px no-repeat;
-  transition: height 0.6s var(--ease);
+  transform-origin: 50% 0;
+  transition:
+    width 0.6s var(--ease),
+    height 0.6s var(--ease);
 }
 
-/* Borders down both sides, with a thin line of thread. */
-.cloth::before {
+/* Two pictures of the same cloth, in tight folds and opened out. They fill the width, so it unfolds as it widens. */
+.gathered,
+.opened {
   position: absolute;
-  z-index: 1;
   inset: 0;
-  border: solid var(--edge);
-  border-width: 0 6px;
-  box-shadow:
-    inset 2px 0 var(--thread),
-    inset -2px 0 var(--thread);
-  content: '';
+  width: 100%;
+  height: 100%;
 }
 
-/* Light and shadow: first the bend over the rail, then five pleats. Percentages, so they open with the cloth. */
-.cloth::after {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  background:
-    linear-gradient(rgb(0 0 0 / 35%), rgb(255 255 255 / 45%) 5px, transparent 11px, rgb(0 0 0 / 55%) 15px, transparent 40px),
-    repeating-linear-gradient(
-      90deg,
-      rgb(0 0 0 / 50%) 0,
-      rgb(0 0 0 / 8%) 5%,
-      rgb(255 255 255 / 26%) 9%,
-      transparent 14%,
-      rgb(0 0 0 / 50%) 20%
-    );
-  content: '';
-}
-
-.pallu {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 74px;
-  border-top: 4px solid var(--thread);
-  border-bottom: 14px solid var(--thread);
-  background-position: 50% 0;
-  /* Fits whole motifs between the two bands, so none is cut off. */
-  background-repeat: repeat round;
-  box-shadow: 0 -4px var(--edge), 0 -6px var(--thread);
-}
-
-/* Knotted onto the hem, so they start behind it. */
-.tassels {
-  position: absolute;
-  right: 2px;
-  bottom: 0;
-  left: 2px;
-  height: 30px;
-  background-repeat: round no-repeat;
+.opened {
+  opacity: 0;
+  transition: opacity 0.4s;
 }
 
 /* A paper tag on a thread. */
@@ -134,7 +83,7 @@
   position: relative;
   display: grid;
   padding: 5px 5px 3px;
-  margin-top: 8px;
+  margin-top: 6px;
   background: var(--paper);
   color: var(--ink);
   font-size: 0.875rem;
@@ -150,8 +99,8 @@
   position: absolute;
   bottom: 100%;
   left: 50%;
-  height: 12px;
-  border-left: 1.5px solid var(--thread);
+  height: 16px;
+  border-left: 1.5px solid var(--haldi);
   content: '';
 }
 
@@ -161,13 +110,29 @@
   font-weight: 500;
 }
 
-/* Chosen: pulled down and spread open. */
+/* Chosen: pulled down and spread open. A phone has no room to spare, so there it spreads over its neighbours. */
 .rail li:has([aria-pressed='true']) {
   flex-grow: 2.6;
 }
 
-.saree[aria-pressed='true'] .cloth {
+.saree[aria-pressed='true'] {
+  z-index: 1;
+}
+
+.saree[aria-pressed='true'] .drape {
+  width: calc(100% + 26px);
   height: calc(var(--length) * var(--fall) + 14px);
+  animation: swing 1.8s ease-in-out;
+}
+
+.saree[data-ready='true'][aria-pressed='true'] .opened {
+  opacity: 1;
+}
+
+/* The tight folds leave once the open ones cover them, or they would show around the hem. */
+.saree[data-ready='true'][aria-pressed='true'] .gathered {
+  opacity: 0;
+  transition: opacity 0.2s 0.4s;
 }
 
 .saree[aria-pressed='true'] .tag {
@@ -193,7 +158,16 @@
   }
 
   .saree:hover .drape {
-    animation: sway 1.8s ease-in-out;
+    animation: swing 1.8s ease-in-out;
+  }
+
+  .saree[data-ready='true']:hover .opened {
+    opacity: 1;
+  }
+
+  .saree[data-ready='true']:hover .gathered {
+    opacity: 0;
+    transition: opacity 0.2s 0.4s;
   }
 
   .saree:hover .tag {
@@ -218,19 +192,12 @@
     height: 13px;
   }
 
-  .cloth::before {
-    border-width: 0 8px;
-  }
-
-  .pallu {
-    height: 36%;
-  }
-
   .tag {
     padding: 6px 6px 4px;
   }
 
-  .saree[aria-pressed='true'] .cloth {
+  .saree[aria-pressed='true'] .drape {
+    width: 100%;
     height: calc(var(--length) * var(--fall) + 30px);
   }
 }
@@ -253,6 +220,19 @@
   }
   to {
     clip-path: inset(0 -30px -30px);
+  }
+}
+
+/* The top stays on the rail while the hem swings. */
+@keyframes swing {
+  20% {
+    transform: skewX(-2.2deg);
+  }
+  50% {
+    transform: skewX(1.5deg);
+  }
+  75% {
+    transform: skewX(-0.7deg);
   }
 }
 

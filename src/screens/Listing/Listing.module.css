@@ -50,8 +50,9 @@
 }
 
 .unfolded {
-  height: 56px;
+  height: clamp(60px, 7vw, 88px);
   margin-top: 14px;
+  background-size: auto 100%;
   animation: unfold 0.9s var(--ease);
 }
 
