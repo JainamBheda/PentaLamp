@@ -2,12 +2,14 @@
 
 ## Design direction
 
-In a saree shop you don't browse a grid. You sit down, point at a fold on the shelf, and someone opens it for you. The listing starts from that: eight folded sarees, each drawn in its own weave. Pointing at one opens it and shows what's inside, so the first thing on the page is also the main filter.
+In a saree shop you don't browse a grid. You point at a saree and someone opens it for you. The listing starts from that: eight sarees hang from a brass rail, one for each weave, with their own borders, pallu and tassels. Pointing at one makes it sway and spreads its pleats, while the others squeeze up to make room. Choosing it shows every saree in that weave, so the first thing on the page is also the main filter.
+
+The first version stacked the sarees as folded, horizontal bars. They were tidy, but they looked like progress bars and hid the best part of a saree, which is its fall. Hanging them vertically fixed both.
 
 The name gave the second idea. Panch deep means five lamps, the logo has five petals, and the brief has five screens. Each screen lights one more petal, so the logo doubles as a progress marker, and paying lights the last one.
 
 - **Colour.** Black and white from the request, with the logo's flame orange kept for the main action on each screen. Strong colour comes from the sarees.
-- **Texture.** Bandhani dots, temple borders, zari lines and lotus motifs are drawn in code as SVG, so they stay sharp and cost almost nothing to load.
+- **Texture.** Bandhani dots, temple borders, paisleys, zari lines and lotus motifs are drawn in code as SVG, so they stay sharp and cost almost nothing to load.
 - **Type.** Rozha One for headlines, because its heavy strokes look like painted shop signs. Anek Latin for everything else, because prices need to be easy to read.
 - **Calm where it matters.** Checkout drops the fabric. It is white, plain and quiet, with one bright button.
 
@@ -40,7 +42,7 @@ The name gave the second idea. Panch deep means five lamps, the logo has five pe
 1. A page for each saree, with a zoom to see the weave and a drape video.
 2. Stock counts, so two people can't buy the last piece.
 3. Hindi and Gujarati. Anek, the body typeface, also comes in both scripts.
-4. Testing with Panchdeep's customers, especially whether people understand that the folds can be tapped.
+4. Testing with Panchdeep's customers, especially whether people understand that the hanging sarees can be tapped.
 5. Checks on real phones and with a screen reader. So far it has been tested in desktop Chromium at phone sizes and with automated accessibility checks.
 
 ## Use of AI

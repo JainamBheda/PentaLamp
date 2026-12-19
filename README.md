@@ -1,10 +1,10 @@
 # PentaLamp
 
-A saree shopping flow for Panchdeep Sarees, from the shelf to the receipt. Panch deep means five lamps, the logo has five petals, and the shop has five screens, so each screen lights one more petal.
+A saree shopping flow for Panchdeep Sarees, from the rail to the receipt. Panch deep means five lamps, the logo has five petals, and the shop has five screens, so each screen lights one more petal.
 
 **[Open the live shop](https://jainambheda.github.io/PentaLamp/)** · [Watch the demo](docs/demo.mp4) · [Read the thought process](docs/THOUGHT-PROCESS.md)
 
-![The shelf of eight folded sarees on the product listing](docs/screens/1-listing-desktop.jpg)
+![Eight sarees hanging from a brass rail on the product listing](docs/screens/1-listing-desktop.jpg)
 
 ## Run it
 
@@ -41,7 +41,7 @@ Everything is mocked. No money moves, and card details are never sent or stored.
 
 | | Desktop | Phone |
 | --- | --- | --- |
-| Listing | <img src="docs/screens/1-listing-weave-desktop.jpg" width="520" alt="Kanjivaram sarees on desktop"> | <img src="docs/screens/1-listing-phone.jpg" width="180" alt="The shelf on a phone"> |
+| Listing | <img src="docs/screens/1-listing-weave-desktop.jpg" width="520" alt="Kanjivaram sarees on desktop"> | <img src="docs/screens/1-listing-phone.jpg" width="180" alt="The rail on a phone"> |
 | Bag | <img src="docs/screens/2-bag-desktop.jpg" width="520" alt="Bag on desktop"> | <img src="docs/screens/2-bag-phone.jpg" width="180" alt="Bag on a phone"> |
 | Coupons | <img src="docs/screens/3-coupons-desktop.jpg" width="520" alt="Coupons on desktop"> | <img src="docs/screens/3-coupons-phone.jpg" width="180" alt="Coupons on a phone"> |
 | Checkout | <img src="docs/screens/4-checkout-desktop.jpg" width="520" alt="Checkout on desktop"> | <img src="docs/screens/4-checkout-phone.jpg" width="180" alt="Checkout on a phone"> |

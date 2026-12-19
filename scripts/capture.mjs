@@ -92,9 +92,13 @@ async function record(browser, name, options, act) {
 const recordDesktop = (browser) =>
   record(browser, 'desktop', { viewport: { width: 1280, height: 720 } }, async ({ page, button, radio }) => {
     const bagLink = page.getByRole('banner').getByRole('link', { name: /bag/i })
-    await pause(2)
+    await pause(1.2)
+    for (const weave of [/^Kasavu/, /^Paithani/, /^Banarasi/]) {
+      await button(weave).hover()
+      await pause(0.9)
+    }
     await button(/^Banarasi/).click()
-    await pause(2)
+    await pause(1.6)
     await button('Save Firozi Banarasi').click()
     await pause(0.8)
     await button('Add to bag: Gulaal Banarasi').click()
@@ -160,13 +164,13 @@ const recordDesktop = (browser) =>
     await pause(1)
     await button(/^Pay ₹/).click()
     await page.getByRole('heading', { name: 'Order placed' }).waitFor()
-    await pause(4)
+    await pause(3.4)
     await page.mouse.wheel(0, 500)
-    await pause(2.5)
+    await pause(2)
     await page.mouse.wheel(0, -500)
     await pause(0.8)
     await button('Continue shopping').click()
-    await pause(2)
+    await pause(1.5)
   })
 
 const recordPhone = (browser) =>
