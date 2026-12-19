@@ -91,7 +91,14 @@
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink);
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 700px) {
+  .colours {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 1120px) {
   .toolbar {
     grid-template-columns: minmax(220px, 1fr) 190px 210px auto;
   }
