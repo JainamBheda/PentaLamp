@@ -1,0 +1,48 @@
+# Thought process
+
+## Design direction
+
+In a saree shop you don't browse a grid. You sit down, point at a fold on the shelf, and someone opens it for you. The listing starts from that: eight folded sarees, each drawn in its own weave. Pointing at one opens it and shows what's inside, so the first thing on the page is also the main filter.
+
+The name gave the second idea. Panch deep means five lamps, the logo has five petals, and the brief has five screens. Each screen lights one more petal, so the logo doubles as a progress marker, and paying lights the last one.
+
+- **Colour.** Black and white from the request, with the logo's flame orange kept for the main action on each screen. Strong colour comes from the sarees.
+- **Texture.** Bandhani dots, temple borders, zari lines and lotus motifs are drawn in code as SVG, so they stay sharp and cost almost nothing to load.
+- **Type.** Rozha One for headlines, because its heavy strokes look like painted shop signs. Anek Latin for everything else, because prices need to be easy to read.
+- **Calm where it matters.** Checkout drops the fabric. It is white, plain and quiet, with one bright button.
+
+## Key decisions
+
+**The variant is the blouse piece.** A saree is one size, and the blouse is what varies. Shoppers choose unstitched cloth or a stitched size from 34 to 42, and some sizes are sold out.
+
+**A coupon is put on hold, not dropped.** If the bag falls below a coupon's minimum, the bag says why and keeps the coupon. Add the saree back and it applies again. Removing it silently would look like a pricing mistake.
+
+**Free delivery is judged before the coupon.** The brief says free above ₹999, so ₹999 exactly still pays ₹49. The test uses the bag value after product discounts but before the coupon. Otherwise applying a coupon could add a delivery fee.
+
+**Cash on delivery looks at the final amount.** It is the amount the delivery person would collect. When cash isn't allowed, it stays visible with the reason.
+
+**Pay always says what is missing.** The button shows the exact amount, and a line below it explains why it is disabled, such as "Choose your bank."
+
+**Double taps are blocked twice.** The screen behind the processing state can't be used, and a flag is set in the same instant as the first tap, before React redraws. A test fires two clicks together and checks for one order.
+
+**Card details are never kept.** They live in the form's memory and are gone when you leave. The mock gateway gets only the last four digits. Browser autofill is turned off for the card fields, so a real card isn't filled in by accident.
+
+## Trade-offs
+
+- **The catalogue is a file.** It is fetched like an API, with a short wait so the loading state can be seen. All 32 sarees load at once, which would need paging in a larger shop.
+- **Filtering happens in the browser.** It is instant at this size, and the filters live in the link so they can be shared.
+- **Saved addresses live in the browser.** Without accounts, there is nowhere else for them.
+- **Photos are stock.** They are free images of real sarees. The weave names are a best reading of each photo, and the names, prices and labels are invented. Panchdeep would replace all of them with its own.
+- **Some second photos are close-ups** cropped from the same picture, because a matching second angle wasn't always available.
+
+## What I would improve with more time
+
+1. A page for each saree, with a zoom to see the weave and a drape video.
+2. Stock counts, so two people can't buy the last piece.
+3. Hindi and Gujarati. Anek, the body typeface, also comes in both scripts.
+4. Testing with Panchdeep's customers, especially whether people understand that the folds can be tapped.
+5. Checks on real phones and with a screen reader. So far it has been tested in desktop Chromium at phone sizes and with automated accessibility checks.
+
+## Use of AI
+
+This was built with Claude Code, which wrote most of the code and text from the brief and the direction above. The commits it made are marked with a co-author line.
