@@ -52,8 +52,9 @@ export function CouponTicket({ coupon, saving, isBest, isApplied, reason, onAppl
 
         {reason && <p className={styles.reason}>{reason}</p>}
         {onApply && (
-          <button type="button" className="button" onClick={onApply} disabled={isApplied} aria-label={`Apply ${coupon.code}`}>
+          <button type="button" className="button" onClick={onApply} disabled={isApplied}>
             {isApplied ? 'Applied' : `Apply and save ${formatRupees(saving ?? 0)}`}
+            <span className="visually-hidden"> with {coupon.code}</span>
           </button>
         )}
 

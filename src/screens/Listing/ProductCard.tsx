@@ -33,16 +33,15 @@ export function ProductCard({ product, isSaved, eager, onChoose, onToggleSaved }
       onPointerLeave={(event) => event.pointerType === 'mouse' && showSlide(0)}
     >
       <div className={styles.frame}>
-        {/* The saree's name below is the real button. This click is a shortcut for a mouse or finger. */}
         <div
           ref={photos}
           className={styles.photos}
-          tabIndex={-1}
-          onClick={onChoose}
           onScroll={(event) => setSlide(Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth))}
         >
-          <SareeImage product={product} sizes={SIZES} eager={eager} alt={`${product.name} saree in ${product.colour}`} />
-          <SareeImage product={product} shot="b" sizes={SIZES} alt="" />
+          <button type="button" onClick={onChoose}>
+            <SareeImage product={product} sizes={SIZES} eager={eager} alt={`${product.name} saree in ${product.colour}`} />
+            <SareeImage product={product} shot="b" sizes={SIZES} alt="" />
+          </button>
         </div>
         <span className={styles.dots} aria-hidden="true">
           <i data-on={slide === 0 || undefined} />
@@ -55,11 +54,7 @@ export function ProductCard({ product, isSaved, eager, onChoose, onToggleSaved }
       <div className={styles.border} style={texture(product.weave, 22)} />
 
       <p className={styles.brand}>{product.brand}</p>
-      <h3>
-        <button type="button" onClick={onChoose}>
-          {product.name}
-        </button>
-      </h3>
+      <h3>{product.name}</h3>
       <p className={styles.price}>
         <span className="visually-hidden">Price </span>
         <strong>{formatRupees(product.price)}</strong> <span className="visually-hidden">MRP </span>

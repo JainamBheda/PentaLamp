@@ -10,15 +10,24 @@
 }
 
 .photos {
-  display: flex;
   overflow-x: auto;
-  cursor: pointer;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 
 .photos::-webkit-scrollbar {
   display: none;
+}
+
+.photos button {
+  display: flex;
+  width: 100%;
+  padding: 0;
+}
+
+/* The strip clips its edges, so the focus ring goes inside. */
+.photos button:focus-visible {
+  outline-offset: -4px;
 }
 
 .photos img {
@@ -84,17 +93,11 @@
   line-height: 1.2;
 }
 
-.card h3 button {
+.card h3 {
   padding: 2px 0 4px;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.2;
-  text-align: left;
-}
-
-.card h3 button:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .price {

@@ -63,8 +63,9 @@ export function BagItem({ line, onRemove, onMoveToWishlist }: BagItemProps) {
           <button type="button" className="text-button" onClick={onRemove} aria-label={`Remove ${product.name}`}>
             Remove
           </button>
-          <button type="button" className="text-button" onClick={onMoveToWishlist} aria-label={`Move ${product.name} to wishlist`}>
+          <button type="button" className="text-button" onClick={onMoveToWishlist}>
             Move to wishlist
+            <span className="visually-hidden">: {product.name}</span>
           </button>
         </div>
       </div>
