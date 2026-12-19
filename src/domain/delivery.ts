@@ -7,7 +7,7 @@ const isoDate = (date: Date) =>
   [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-')
 
 /** The next four delivery days, starting three days out. No deliveries on Sunday. */
-export function deliveryDays(now: Date): string[] {
+export function deliveryDays(now = new Date()): string[] {
   const days: string[] = []
   for (let offset = 3; days.length < 4; offset++) {
     const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset)
@@ -17,7 +17,7 @@ export function deliveryDays(now: Date): string[] {
 }
 
 /** A slot saved on an earlier visit may have passed, so fall back to the first one. */
-export function resolveSlot(saved: DeliverySlot | null, now: Date): DeliverySlot {
+export function resolveSlot(saved: DeliverySlot | null, now = new Date()): DeliverySlot {
   const days = deliveryDays(now)
   return saved && days.includes(saved.date) && WINDOWS.includes(saved.window) ? saved : { date: days[0], window: WINDOWS[0] }
 }

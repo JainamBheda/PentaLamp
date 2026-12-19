@@ -1,0 +1,48 @@
+/* Laid out like a shop's bill book: label, dotted leader, figure. */
+.bill {
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+}
+
+.row dt {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+}
+
+.row dt::after {
+  flex: 1;
+  border-bottom: 2px dotted var(--line);
+  margin: 0 8px;
+  content: '';
+}
+
+.row dd {
+  font-weight: 600;
+}
+
+.row[data-tone='saving'] dd {
+  color: var(--leaf);
+}
+
+.row[data-tone='total'] {
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.row[data-tone='total'] dt::after {
+  border-color: transparent;
+}
+
+.row[data-tone='total'] dd {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}

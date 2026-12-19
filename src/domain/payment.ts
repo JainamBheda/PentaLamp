@@ -62,7 +62,7 @@ export function checkCardNumber(number: string): FieldError {
   return ''
 }
 
-export function checkExpiry(expiry: string, now: Date): FieldError {
+export function checkExpiry(expiry: string, now = new Date()): FieldError {
   const match = /^(\d{2})\/(\d{2})$/.exec(expiry)
   if (!match) return 'Enter the expiry as MM/YY.'
   const month = Number(match[1])

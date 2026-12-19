@@ -1,0 +1,11 @@
+.title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.title p {
+  margin-top: 6px;
+  color: var(--muted);
+}

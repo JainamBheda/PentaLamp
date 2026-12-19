@@ -1,0 +1,184 @@
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.frame {
+  position: relative;
+  background: var(--cloth);
+}
+
+.photos {
+  display: flex;
+  overflow-x: auto;
+  cursor: pointer;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.photos::-webkit-scrollbar {
+  display: none;
+}
+
+.photos img {
+  width: 100%;
+  height: auto;
+  flex: none;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+.dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  display: flex;
+  gap: 5px;
+  transform: translateX(-50%);
+}
+
+.dots i {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 2px rgb(0 0 0 / 60%);
+}
+
+.dots i[data-on] {
+  background: #fff;
+}
+
+.save {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper);
+  place-items: center;
+}
+
+.save:hover,
+.save[aria-pressed='true'] {
+  color: var(--sindoor);
+}
+
+.save[aria-pressed='true'] svg {
+  animation: beat 0.4s var(--ease);
+}
+
+/* The saree's own border, under its photo. */
+.border {
+  height: 11px;
+}
+
+.brand {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.card h3 button {
+  padding: 2px 0 4px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.card h3 button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-bottom: 12px;
+  column-gap: 8px;
+  line-height: 1.35;
+}
+
+.price strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.price s {
+  color: var(--muted);
+}
+
+.price em {
+  color: var(--sindoor);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.add {
+  min-height: 44px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  margin-top: auto;
+  font-weight: 700;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.card:hover .add {
+  border-color: var(--flame);
+  background: var(--flame);
+}
+
+.card .add:hover {
+  border-color: var(--haldi);
+  background: var(--haldi);
+}
+
+.skeleton {
+  display: grid;
+  gap: 10px;
+}
+
+.skeleton span {
+  height: 18px;
+  background: linear-gradient(100deg, #efe7e8 35%, #faf6f6 50%, #efe7e8 65%) 0 0 / 300% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton span:first-child {
+  height: auto;
+  aspect-ratio: 3 / 4.1;
+}
+
+.skeleton span:nth-child(2) {
+  width: 35%;
+}
+
+.skeleton span:nth-child(3) {
+  width: 80%;
+}
+
+.skeleton span:nth-child(4) {
+  height: 44px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes beat {
+  50% {
+    transform: scale(1.35);
+  }
+}

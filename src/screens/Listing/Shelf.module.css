@@ -1,0 +1,122 @@
+/* Two piles on a phone, one tall pile on a desktop. */
+.shelf {
+  display: grid;
+  gap: 5px 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.shelf li {
+  min-width: 0;
+  animation: stack 0.5s var(--ease) backwards;
+}
+
+.fold {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 56px;
+  align-items: center;
+  padding: 0 0 0 12px;
+  border-radius: 28px 4px 4px 28px;
+  text-align: left;
+  transition: transform 0.35s var(--ease);
+}
+
+/* Light along the top of the fold, shadow underneath: that is what makes it read as cloth. */
+.fold::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(255 255 255 / 35%), transparent 22% 55%, rgb(0 0 0 / 45%));
+  content: '';
+}
+
+/* The loose end, where you can count the layers. */
+.fold::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  background: repeating-linear-gradient(transparent 0 5px, rgb(0 0 0 / 45%) 5px 7px);
+  box-shadow: -3px 0 6px rgb(0 0 0 / 25%);
+  content: '';
+}
+
+.tag {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 10px 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  transition: background 0.2s;
+}
+
+.count {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.fold[aria-pressed='true'] .tag,
+.fold:hover .tag {
+  background: var(--haldi);
+}
+
+.fold[aria-pressed='true'] .count,
+.fold:hover .count {
+  color: inherit;
+}
+
+.fold[aria-pressed='true'] {
+  transform: translateX(10px);
+}
+
+@media (min-width: 900px) {
+  .shelf {
+    gap: 5px;
+    grid-template-columns: 1fr;
+  }
+
+  /* Nobody stacks sarees perfectly straight. */
+  .shelf li:nth-child(3n + 2) {
+    margin: 0 16px 0 -8px;
+  }
+
+  .shelf li:nth-child(4n) {
+    margin: 0 -6px 0 10px;
+  }
+
+  .fold {
+    padding-left: 28px;
+  }
+
+  .tag {
+    padding: 7px 14px 5px;
+    font-size: 1.0625rem;
+  }
+
+  .fold::after {
+    width: 28px;
+  }
+
+  .fold:hover {
+    transform: translateX(-14px);
+  }
+
+  .fold[aria-pressed='true'] {
+    transform: translateX(-44px);
+  }
+}
+
+@keyframes stack {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}

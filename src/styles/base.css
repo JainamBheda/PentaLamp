@@ -1,0 +1,218 @@
+@import '@fontsource-variable/anek-latin/standard.css';
+@import '@fontsource/rozha-one/latin-400.css';
+@import '@fontsource/rozha-one/latin-ext-400.css';
+
+:root {
+  /* Black shop, white paper, and the fire in the logo. */
+  --ink: #17090c;
+  --ink-raised: #2b171b;
+  --paper: #ffffff;
+  --cloth: #f7f3f3;
+  --line: #e3d9db;
+  --muted: #695458;
+  --muted-on-ink: #c9b8bb;
+  --sindoor: #b8001c;
+  --flame: #ff5a0a;
+  --haldi: #ffc21a;
+  --leaf: #0b6b43;
+
+  --display: 'Rozha One', 'Times New Roman', serif;
+  --body: 'Anek Latin Variable', system-ui, sans-serif;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --page: 1440px;
+  --header-height: 64px;
+  --footer-height: calc(36px + env(safe-area-inset-bottom));
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --focus: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px);
+  scroll-padding-bottom: calc(var(--footer-height) + 96px);
+  -webkit-text-size-adjust: 100%;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font: 400 clamp(2.25rem, 5vw, 3.5rem) / 1 var(--display);
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 2px;
+  background: var(--flame);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--haldi);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.button--outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.button--outline:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.on-ink .button--outline:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.text-button {
+  min-height: 44px;
+  padding: 8px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.text-button:hover {
+  color: var(--sindoor);
+}
+
+.on-ink {
+  --focus: var(--haldi);
+}
+
+.on-ink .text-button:hover {
+  color: var(--haldi);
+}
+
+/* The row of small triangles that edges a temple-border saree. */
+.temple-border {
+  height: 12px;
+  background: conic-gradient(from -40deg at 50% 100%, var(--ink) 80deg, transparent 0) 0 0 / 20px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

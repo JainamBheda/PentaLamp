@@ -15,7 +15,7 @@ const joinWeaves = (weaves: WeaveId[]) => weaves.map((weave) => WEAVE_WORDS[weav
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 
-export function checkCoupon(coupon: Coupon, lines: PricedLine[], now: Date): CouponCheck {
+export function checkCoupon(coupon: Coupon, lines: PricedLine[], now = new Date()): CouponCheck {
   if (new Date(coupon.expiresAt) <= now) {
     return { usable: false, reason: `Expired on ${shortDate(coupon.expiresAt)}` }
   }
@@ -43,7 +43,7 @@ export interface SortedCoupons {
 }
 
 /** Available coupons come biggest saving first, so the first one is the best offer. */
-export function sortCoupons(coupons: Coupon[], lines: PricedLine[], now: Date): SortedCoupons {
+export function sortCoupons(coupons: Coupon[], lines: PricedLine[], now = new Date()): SortedCoupons {
   const available: SortedCoupons['available'] = []
   const unavailable: (SortedCoupons['unavailable'][number] & { shortBy: Rupees })[] = []
 
@@ -61,7 +61,7 @@ export function sortCoupons(coupons: Coupon[], lines: PricedLine[], now: Date): 
 export type CodeResult = { ok: true; coupon: Coupon; saving: Rupees } | { ok: false; message: string }
 
 /** Check a code the shopper typed, and say exactly what is wrong with it. */
-export function redeemCode(input: string, coupons: Coupon[], lines: PricedLine[], now: Date): CodeResult {
+export function redeemCode(input: string, coupons: Coupon[], lines: PricedLine[], now = new Date()): CodeResult {
   const code = input.trim().toUpperCase()
   if (!code) return { ok: false, message: 'Type a coupon code first.' }
   if (!/^[A-Z0-9]+$/.test(code)) return { ok: false, message: 'Codes only have letters and numbers. Check for spaces or symbols.' }

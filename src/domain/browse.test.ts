@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
+import catalogue from '../../public/api/products.json'
 import { browse, type BrowseQuery } from './browse'
 import { percentOff } from './money'
 import type { Product } from './types'
 
-const products: Product[] = JSON.parse(readFileSync('public/api/products.json', 'utf8'))
+const products = catalogue as Product[]
 const everything: BrowseQuery = { search: '', weave: null, colour: null, priceBand: null, savedOnly: false, sort: 'featured' }
 const find = (query: Partial<BrowseQuery>, wishlist: string[] = []) => browse(products, { ...everything, ...query }, wishlist)
 

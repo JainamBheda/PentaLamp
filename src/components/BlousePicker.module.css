@@ -1,0 +1,64 @@
+.picker legend {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.options label {
+  position: relative;
+  cursor: pointer;
+}
+
+.options input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.options label > span {
+  display: grid;
+  min-width: 48px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--muted);
+  border-radius: 2px;
+  font-weight: 600;
+  place-items: center;
+}
+
+.options label:hover > span {
+  border-color: var(--ink);
+}
+
+.options input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.options input:focus-visible + span {
+  outline: 3px solid var(--flame);
+  outline-offset: 2px;
+}
+
+.options label[data-sold-out] {
+  cursor: not-allowed;
+}
+
+.options label[data-sold-out] > span {
+  border-color: var(--line);
+  background: linear-gradient(to top right, transparent 48.5%, var(--muted) 49.5%, var(--muted) 50.5%, transparent 51.5%);
+  color: var(--muted);
+}
+
+.picker p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
